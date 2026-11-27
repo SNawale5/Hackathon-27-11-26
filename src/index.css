@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg-main: #FAF9FF;
+  --bg-card: #FFFFFF;
+  --bg-secondary: #F3EFFF;
+  --bg-lavender: #F1ECFF;
+  --primary: #7950D9;
+  --primary-deep: #49318E;
+  --light-purple: #E9DFFF;
+  --text-main: #24164F;
+  --text-secondary: #756A91;
+  --border: #EAE4F5;
+  --success: #16A37A;
+  --warning: #F59E0B;
+  --error: #E5484D;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-main: #131122;
+  --bg-card: #1C1933;
+  --bg-secondary: #241F40;
+  --bg-lavender: #272246;
+  --primary: #9370F0;
+  --primary-deep: #C4B0FF;
+  --light-purple: #332B59;
+  --text-main: #F4F1FF;
+  --text-secondary: #B4ACD0;
+  --border: #322B52;
+  --success: #20B981;
+  --warning: #FBBF24;
+  --error: #F87171;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family:
+      'Inter',
+      'Noto Sans Devanagari',
+      'Noto Sans Gujarati',
+      'Noto Sans Tamil',
+      'Noto Sans Telugu',
+      'Noto Sans Kannada',
+      'Noto Sans Bengali',
+      'Nirmala UI',
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .font-display {
+    font-family:
+      'Playfair Display',
+      'Noto Sans Devanagari',
+      'Noto Sans Gujarati',
+      'Noto Sans Tamil',
+      'Noto Sans Telugu',
+      'Noto Sans Kannada',
+      'Noto Sans Bengali',
+      'Nirmala UI',
+      Georgia,
+      serif;
+  }
+
+  code,
+  pre,
+  textarea.font-mono,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft Modern Privacy Tech entity highlight marks */
+.privora-mark {
+  position: relative;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-weight: 500;
+  cursor: help;
+}
+
+.privora-mark[data-type="EMAIL"] {
+  background: #E0F2FE;
+  color: #075985;
+  border-bottom: 2px solid #0284C7;
+}
+
+.privora-mark[data-type="PHONE"] {
+  background: #DCFCE7;
+  color: #166534;
+  border-bottom: 2px solid #16A34A;
+}
+
+.privora-mark[data-type="IP_ADDR"] {
+  background: #F3E8FF;
+  color: #5B21B6;
+  border-bottom: 2px solid #7C3AED;
+}
+
+.privora-mark[data-type="IN_PAN"] {
+  background: #FEF3C7;
+  color: #92400E;
+  border-bottom: 2px solid #D97706;
+}
+
+.privora-mark[data-type="IN_AADHAAR"] {
+  background: #CCFBF1;
+  color: #115E59;
+  border-bottom: 2px solid #0D9488;
+}
+
+.privora-mark[data-type="CREDIT_CARD"] {
+  background: #FFE4E6;
+  color: #9F1239;
+  border-bottom: 2px solid #E11D48;
+}
+
+.privora-mark[data-type="SECRET_TOKEN"] {
+  background: #F1ECFF;
+  color: #49318E;
+  border-bottom: 2px solid #7950D9;
+}
+
+.privora-mark:not([data-type="EMAIL"]):not([data-type="PHONE"]):not([data-type="IP_ADDR"]):not([data-type="IN_PAN"]):not([data-type="IN_AADHAAR"]):not([data-type="CREDIT_CARD"]):not([data-type="SECRET_TOKEN"]) {
+  background: #E9DFFF;
+  color: #49318E;
+  border-bottom: 2px solid #7950D9;
+}
+
+:root[data-theme="dark"] .privora-mark[data-type="EMAIL"] { background: rgba(14, 165, 233, 0.22); color: #BAE6FD; }
+:root[data-theme="dark"] .privora-mark[data-type="PHONE"] { background: rgba(34, 197, 94, 0.22); color: #BBF7D0; }
+:root[data-theme="dark"] .privora-mark[data-type="IP_ADDR"] { background: rgba(147, 112, 240, 0.25); color: #DDD6FE; }
+:root[data-theme="dark"] .privora-mark[data-type="IN_PAN"] { background: rgba(245, 158, 11, 0.22); color: #FDE68A; }
+:root[data-theme="dark"] .privora-mark[data-type="IN_AADHAAR"] { background: rgba(20, 184, 166, 0.22); color: #99F6E4; }
+:root[data-theme="dark"] .privora-mark[data-type="CREDIT_CARD"] { background: rgba(244, 63, 94, 0.22); color: #FECDD3; }
+:root[data-theme="dark"] .privora-mark[data-type="SECRET_TOKEN"] { background: rgba(121, 80, 217, 0.28); color: #E9DFFF; }
+
+.privora-mark .privora-mark-tip {
+  display: none;
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 4px);
+  z-index: 30;
+  white-space: nowrap;
+  background-color: #24164F;
+  color: #FAF9FF;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  box-shadow: 0 6px 16px rgba(36, 22, 79, 0.22);
+  pointer-events: none;
+}
+
+.privora-mark:hover .privora-mark-tip,
+.privora-mark:focus-visible .privora-mark-tip {
+  display: inline-block;
+}
